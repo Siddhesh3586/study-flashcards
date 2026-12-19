@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YaadDost — Study Flashcards | Palto, yaad karo, pakka karo</title>
+<meta name="description" content="YaadDost is a free flashcard app: flip cards, mark what you know, take a quick quiz, and add your own cards. Progress is saved in your browser.">
+<meta property="og:title" content="YaadDost — Study Flashcards">
+<meta property="og:description" content="Palto, yaad karo, pakka karo. Flashcards with quiz mode and your own decks — saved in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='14' width='40' height='36' rx='7' fill='%231d4d3b'/%3E%3Crect x='16' y='8' width='40' height='36' rx='7' fill='%23f2b33d'/%3E%3Cpath d='M26 20h20M26 28h14' stroke='%231d2a24' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="YaadDost home">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+    <span>Yaad<em>Dost</em></span>
+  </a>
+  <div class="top-actions">
+    <span class="streak" id="streakPill" title="Cards marked known in a row">🔥 <b id="streakNum">0</b> streak</span>
+    <button class="btn ghost" id="resetBtn" type="button">Reset progress</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="eyebrow">Study flashcards · bilkul free</p>
+    <h1>Palto, yaad karo,<br><span class="hl">pakka karo.</span></h1>
+    <p class="sub">Card palto, jawab socho, phir honestly batao — yaad hai ya abhi kachcha hai.
+      YaadDost tumhari progress isi browser mein save rakhta hai. Koi account nahi, koi shor nahi.</p>
+    <div class="stats" aria-label="Your progress">
+      <div class="stat"><b><span data-count id="statTotal">0</span></b><span>cards in deck</span></div>
+      <div class="stat"><b><span data-count id="statKnown">0</span></b><span>pakke (known)</span></div>
+      <div class="stat"><b><span data-count id="statPct">0</span>%</b><span>deck mastered</span></div>
+      <div class="stat"><b><span data-count id="statQuiz">0</span></b><span>quiz best score</span></div>
+    </div>
+  </section>
+
+  <section class="deckbar reveal" aria-label="Choose a deck">
+    <div class="deck-chips" id="deckChips" role="tablist" aria-label="Decks"></div>
+    <div class="mode-toggle" role="group" aria-label="Mode">
+      <button type="button" class="mode-btn active" id="modeStudy" aria-pressed="true">🃏 Study</button>
+      <button type="button" class="mode-btn" id="modeQuiz" aria-pressed="false">⚡ Quiz</button>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="studyPanel" class="panel reveal" aria-label="Flashcard study">
+    <div class="progress-row">
+      <span id="cardCounter">Card 1 of 10</span>
+      <div class="progress" role="progressbar" aria-label="Deck mastered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="progressLabel">0% pakka</span>
+    </div>
+
+    <div class="card-stage">
+      <button class="nav-arrow" id="prevBtn" type="button" aria-label="Previous card">‹</button>
+      <div class="flip" id="flipCard" role="button" tabindex="0" aria-label="Flashcard. Press Enter or tap to flip.">
+        <div class="flip-inner" id="flipInner">
+          <article class="face front">
+            <span class="face-tag" id="frontTag">JavaScript</span>
+            <span class="face-status" id="frontStatus"></span>
+            <p class="face-label">Sawaal</p>
+            <h2 class="face-text" id="frontText"></h2>
+            <p class="face-hint">Tap karo ya <kbd>Space</kbd> dabao — jawab peeche hai ↻</p>
+          </article>
+          <article class="face back">
+            <span class="face-tag alt" id="backTag">JavaScript</span>
+            <span class="face-status" id="backStatus"></span>
+            <p class="face-label">Jawab</p>
+            <p class="face-text back-text" id="backText"></p>
+            <p class="face-hint" id="backExample"></p>
+          </article>
+        </div>
+      </div>
+      <button class="nav-arrow" id="nextBtn" type="button" aria-label="Next card">›</button>
+    </div>
+
+    <div class="judge-row">
+      <button class="btn judge learning" id="learningBtn" type="button">😬 Abhi kachcha hai <kbd>1</kbd></button>
+      <button class="btn judge known" id="knownBtn" type="button">✅ Pakka yaad hai <kbd>2</kbd></button>
+    </div>
+    <div class="tool-row">
+      <button class="btn ghost" id="shuffleBtn" type="button">🔀 Shuffle deck</button>
+      <button class="btn ghost" id="onlyWeakBtn" type="button" aria-pressed="false">🎯 Sirf kachche cards</button>
+      <span class="keys-hint"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>Space</kbd> flip</span>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizPanel" class="panel reveal" aria-label="Quiz mode" hidden>
+    <div id="quizIntro">
+      <h2 class="panel-title">⚡ 60-second quiz</h2>
+      <p class="panel-sub">Is deck se 8 sawaal. Sahi jawab chuno, streak banao. Best score save rahega.</p>
+      <button class="btn primary big" id="startQuizBtn" type="button">Quiz shuru karo →</button>
+    </div>
+    <div id="quizPlay" hidden>
+      <div class="progress-row">
+        <span id="quizCounter">Sawaal 1 of 8</span>
+        <div class="progress"><div class="progress-fill amber" id="quizFill"></div></div>
+        <span id="quizScore">Score 0</span>
+      </div>
+      <h3 class="quiz-q" id="quizQuestion"></h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+      <button class="btn primary" id="quizNextBtn" type="button" hidden>Agla sawaal →</button>
+    </div>
+    <div id="quizDone" hidden>
+      <div class="done-badge" id="quizBadge">🏆</div>
+      <h3 class="panel-title" id="quizResultTitle"></h3>
+      <p class="panel-sub" id="quizResultText"></p>
+      <div class="tool-row center">
+        <button class="btn primary" id="quizAgainBtn" type="button">Ek aur round</button>
+        <button class="btn ghost" id="quizToStudyBtn" type="button">Study mode pe wapas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD + BROWSE -->
+  <section class="grid reveal">
+    <div class="box">
+      <h2 class="panel-title">✍️ Apna card banao</h2>
+      <p class="panel-sub">Tumhare cards “Mera Deck” mein save honge — sirf isi browser mein.</p>
+      <form id="addForm" novalidate>
+        <label>Sawaal (front)
+          <input id="addFront" type="text" maxlength="140" placeholder="e.g. Photosynthesis kya hai?" autocomplete="off">
+        </label>
+        <label>Jawab (back)
+          <textarea id="addBack" rows="3" maxlength="400" placeholder="Chhota, saaf jawab likho…"></textarea>
+        </label>
+        <label>Tag <span class="optional">(optional)</span>
+          <input id="addTag" type="text" maxlength="24" placeholder="e.g. Biology" autocomplete="off">
+        </label>
+        <p class="form-error" id="addError" role="alert"></p>
+        <button class="btn primary" type="submit">Card add karo +</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2 class="panel-title">🗂️ Deck ke saare cards</h2>
+      <label class="search-label">Search
+        <input id="searchInput" type="search" placeholder="Card dhundho…" autocomplete="off">
+      </label>
+      <ul class="card-list" id="cardList"></ul>
+      <p class="empty" id="listEmpty" hidden>Kuch nahi mila. Doosra shabd try karo, ya apna card upar se banao. 🌱</p>
+    </div>
+  </section>
+
+  <section class="how reveal" aria-label="How it works">
+    <div class="how-card"><span>1️⃣</span><h3>Deck chuno</h3><p>JavaScript, English words, India GK — ya apna khud ka deck.</p></div>
+    <div class="how-card"><span>2️⃣</span><h3>Palto aur socho</h3><p>Jawab dekhne se pehle dimaag mein bolo. Yahi asli yaad banata hai.</p></div>
+    <div class="how-card"><span>3️⃣</span><h3>Honestly mark karo</h3><p>“Kachcha” wale cards alag se revise karo, phir quiz mein test lo.</p></div>
+  </section>
+
+  <footer class="foot">
+    <p>YaadDost · Starter decks sample content hain · Tumhara data sirf tumhare browser ke localStorage mein rehta hai.</p>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
