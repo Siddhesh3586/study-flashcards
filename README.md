@@ -1,4 +1,4 @@
-# YaadDost — Study Flashcards
+# RecallCards — Study Flashcards
 
 **Palto, yaad karo, pakka karo.** A free, mobile-first flashcard app that runs
 entirely in the browser — no account, no backend.
