@@ -189,3 +189,190 @@ textarea{resize:vertical}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ============================================================
+   UNIQUE IDENTITY — "Library Card Catalogue"
+   Wooden catalogue drawer: walnut planks, olive + brass,
+   ruled index cards (blue rules, red margin), divider tabs,
+   Palatino headings + Courier labels. Overrides only.
+   ============================================================ */
+:root{
+  --walnut:#2b1c10; --walnut2:#3d2817; --olive:#5c6636; --olive-d:#454e27;
+  --brass:#b08a3e; --brass-l:#d9b96a; --cream:#f7eed3; --cream2:#efe1ba;
+  --card-ink:#2e2416; --rule-blue:rgba(94,140,178,.42); --margin-red:#b23a2e;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,serif;
+  --mono:"Courier New",Courier,monospace;
+}
+body{color:var(--cream);font-family:var(--serif);
+  background:
+    repeating-linear-gradient(90deg,rgba(255,220,160,.025) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(0deg,var(--walnut2) 0 116px,#211407 116px 120px),
+    var(--walnut)}
+.grain{opacity:.35;mix-blend-mode:normal;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 26px);background-size:auto}
+:focus-visible{outline:3px solid var(--brass-l);outline-offset:2px;border-radius:2px}
+kbd{background:var(--walnut);color:var(--cream);border:1px solid var(--brass);border-radius:2px;font-family:var(--mono)}
+
+/* Drawer top rail */
+.topbar{background:linear-gradient(180deg,#453019,#2e1e0f);backdrop-filter:none;
+  border-bottom:4px double var(--brass);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.brand{color:var(--cream);font-family:var(--serif);letter-spacing:.01em}
+.brand em{color:var(--brass-l)}
+.brand-mark i{border-radius:2px;border:1px solid rgba(0,0,0,.35)}
+.brand-mark i:first-child{background:var(--olive)}
+.brand-mark i:last-child{background:var(--cream)}
+.streak{background:var(--walnut);color:var(--cream);border:2px solid var(--brass);border-radius:3px;
+  font-family:var(--mono);font-size:13px;box-shadow:inset 0 0 0 2px var(--walnut),inset 0 0 0 3px rgba(217,185,106,.5)}
+#resetBtn{background:transparent;color:var(--cream);border-color:var(--brass);border-radius:3px;font-family:var(--mono)}
+
+/* Hero — brass label plate on the drawer front */
+.hero{padding-top:clamp(34px,6vw,60px)}
+.eyebrow{display:inline-block;font-family:var(--mono);color:var(--brass-l);letter-spacing:.22em;
+  border:2px solid var(--brass);border-radius:3px;padding:7px 16px;background:rgba(0,0,0,.28);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.3),inset 0 0 0 3px rgba(217,185,106,.45)}
+.hero h1{font-family:var(--serif);color:var(--cream);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hl{color:var(--brass-l)}
+.hl::after{height:4px;bottom:2px;background:var(--margin-red);border-radius:0;transform:rotate(-.6deg)}
+.sub{color:#e8d9b4}
+.stats{gap:14px}
+.stat{background:linear-gradient(180deg,#241608,#180e04);border:2px solid var(--brass);border-radius:3px;
+  box-shadow:inset 0 0 0 3px #180e04,inset 0 0 0 4px rgba(217,185,106,.55),0 12px 22px rgba(0,0,0,.4)}
+.stat:hover{transform:translateY(-3px) rotate(-.4deg)}
+.stat b{font-family:var(--mono);color:var(--brass-l)}
+.stat span{font-family:var(--mono);color:#d8c69a;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+
+/* Deck chips = catalogue divider tabs */
+.deck-chips{gap:6px;align-items:flex-end}
+.chip{font-family:var(--mono);font-size:14px;background:var(--cream2);color:var(--card-ink);
+  border:1.5px solid #c9b27c;border-bottom:4px solid var(--brass);border-radius:8px 14px 0 0;
+  padding:11px 18px 9px;box-shadow:0 -3px 8px rgba(0,0,0,.25)}
+.chip:hover{transform:translateY(-4px)}
+.chip.active{background:var(--olive);border-color:var(--olive-d);border-bottom-color:var(--brass-l);
+  color:var(--cream);box-shadow:0 -6px 14px rgba(0,0,0,.35)}
+.mode-toggle{background:var(--walnut);border:2px solid var(--brass);border-radius:3px;padding:3px}
+.mode-btn{font-family:var(--mono);border-radius:2px;color:#d8c69a}
+.mode-btn.active{background:var(--brass);color:var(--walnut);box-shadow:none}
+
+/* Panels = open drawer interior with brass frame */
+.panel,.box{background:linear-gradient(180deg,var(--cream),var(--cream2));color:var(--card-ink);
+  border:3px solid var(--brass);border-radius:4px;
+  box-shadow:inset 0 0 0 2px var(--cream),inset 0 0 0 4px rgba(176,138,62,.55),0 24px 44px -18px rgba(0,0,0,.65)}
+.panel-title{font-family:var(--serif);color:var(--card-ink)}
+.panel-sub{color:#6b5a3d}
+.progress-row{font-family:var(--mono);color:#6b5a3d;font-size:13px}
+.progress{height:10px;background:#d9c69a;border:1px solid var(--brass);border-radius:2px}
+.progress-fill{border-radius:0;background:repeating-linear-gradient(45deg,var(--olive) 0 10px,var(--olive-d) 10px 20px)}
+.progress-fill.amber{background:repeating-linear-gradient(45deg,var(--brass) 0 10px,#8f6d2c 10px 20px)}
+.progress-fill::after{display:none}
+
+/* The flashcard = ruled index card, both faces */
+.flip-inner{transition:transform .6s cubic-bezier(.3,1.15,.4,1)}
+.face{border-radius:3px;color:var(--card-ink);padding-left:clamp(52px,9vw,76px);padding-right:clamp(22px,5vw,38px);
+  background:
+    linear-gradient(90deg,transparent 0 42px,var(--margin-red) 42px 44px,transparent 44px),
+    linear-gradient(180deg,transparent 0 54px,var(--margin-red) 54px 56px,transparent 56px),
+    repeating-linear-gradient(180deg,transparent 0 33px,var(--rule-blue) 33px 34px),
+    var(--cream);
+  border:1.5px solid #cbb37e;box-shadow:0 26px 44px -16px rgba(0,0,0,.6)}
+.face.front{background:
+    linear-gradient(90deg,transparent 0 42px,var(--margin-red) 42px 44px,transparent 44px),
+    linear-gradient(180deg,transparent 0 54px,var(--margin-red) 54px 56px,transparent 56px),
+    repeating-linear-gradient(180deg,transparent 0 33px,var(--rule-blue) 33px 34px),
+    var(--cream);border:1.5px solid #cbb37e}
+.face.front::before{display:none}
+.face.back{color:var(--card-ink);background:
+    linear-gradient(90deg,transparent 0 42px,var(--margin-red) 42px 44px,transparent 44px),
+    linear-gradient(180deg,transparent 0 54px,var(--margin-red) 54px 56px,transparent 56px),
+    repeating-linear-gradient(180deg,transparent 0 33px,var(--rule-blue) 33px 34px),
+    #f2e7c4}
+.face.back::before{content:"";position:absolute;left:50%;bottom:14px;top:auto;right:auto;width:20px;height:20px;
+  transform:translateX(-50%);border-radius:50%;background:var(--walnut2);
+  box-shadow:inset 0 0 0 3px var(--brass),0 1px 3px rgba(0,0,0,.4)}
+.face.front::after{content:"";position:absolute;left:50%;bottom:14px;width:20px;height:20px;
+  transform:translateX(-50%);border-radius:50%;background:var(--walnut2);
+  box-shadow:inset 0 0 0 3px var(--brass),0 1px 3px rgba(0,0,0,.4)}
+.face-tag{top:14px;left:56px;background:transparent;color:var(--olive-d);border:2px solid var(--olive);
+  border-radius:2px;font-family:var(--mono);transform:rotate(-2deg);letter-spacing:.1em}
+.face-tag.alt{background:transparent;color:var(--margin-red);border-color:var(--margin-red);transform:rotate(1.5deg)}
+.face-status{font-family:var(--mono);color:var(--olive-d)}
+.face-label{font-family:var(--mono);color:#8a6d35;letter-spacing:.3em}
+.back .face-label{color:var(--margin-red)}
+.face-text{font-family:var(--serif);color:var(--card-ink)}
+.back-text{font-family:var(--serif);font-weight:600}
+.face-hint{font-family:var(--mono);font-size:12.5px;color:#7a6742}
+.back .face-hint{color:#6b5a3d}
+.slide-in{animation:drawerPull .5s cubic-bezier(.25,1,.35,1)}
+@keyframes drawerPull{from{opacity:0;transform:translateX(44px) rotate(1.6deg)}}
+
+/* Brass pull handles */
+.nav-arrow{border-radius:3px;border:2px solid var(--brass);background:linear-gradient(180deg,#4a3319,#2e1e0f);
+  color:var(--brass-l);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.4)}
+.nav-arrow:hover{background:linear-gradient(180deg,#5a4020,#38250f);transform:translateY(-2px)}
+
+/* Buttons — stamped catalogue labels */
+.btn{border-radius:3px;border:1.5px solid #b89b5e;background:var(--cream);color:var(--card-ink);font-family:var(--serif)}
+.btn.primary{background:var(--olive);border-color:var(--olive-d);color:var(--cream);
+  box-shadow:0 12px 24px -12px rgba(69,78,39,.9)}
+.btn.ghost{font-family:var(--mono);font-size:13px}
+.btn.judge.learning{border-color:var(--margin-red);color:#7c2418}
+.btn.judge.learning:hover{background:#f6e3d3;border-color:var(--margin-red)}
+.btn.judge.known{background:var(--olive);border-color:var(--olive-d);color:var(--cream);
+  box-shadow:0 14px 28px -14px rgba(69,78,39,.95)}
+.btn.judge.known kbd{background:rgba(0,0,0,.3)}
+.btn[aria-pressed="true"].ghost{background:var(--cream2);border-color:var(--brass)}
+.keys-hint{font-family:var(--mono);color:#7a6742;font-size:12px}
+.toast{font-family:var(--mono);color:var(--olive-d)}
+
+/* Quiz — answer slips */
+.quiz-q{font-family:var(--serif);color:var(--card-ink)}
+.quiz-opt{border-radius:3px;border:1.5px solid #cbb37e;color:var(--card-ink);font-family:var(--serif);
+  background:linear-gradient(90deg,transparent 0 26px,rgba(178,58,46,.55) 26px 27.5px,transparent 27.5px),var(--cream);
+  padding-left:40px}
+.quiz-opt:hover:not(:disabled){transform:translateX(6px) rotate(-.3deg);border-color:var(--brass)}
+.quiz-opt.correct{background:#e3e8cd;border-color:var(--olive);color:var(--olive-d)}
+.quiz-opt.wrong{background:#f4dccf;border-color:var(--margin-red);color:#7c2418}
+.quiz-feedback{font-family:var(--mono);color:var(--olive-d)}
+
+/* Forms + card list — catalogue entries */
+label{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#6b5a3d}
+input,textarea{border:1.5px solid #b89b5e;border-radius:3px;background:#fffdf2;color:var(--card-ink);
+  font-family:var(--serif);text-transform:none;letter-spacing:normal}
+input:focus,textarea:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(92,102,54,.25)}
+.form-error{color:var(--margin-red);font-family:var(--mono)}
+.card-list li{border-radius:3px;border:1px solid #cbb37e;padding-left:34px;
+  background:linear-gradient(90deg,transparent 0 22px,rgba(178,58,46,.55) 22px 23.5px,transparent 23.5px),var(--cream)}
+.card-list li:hover{transform:translateX(5px) rotate(-.3deg);border-color:var(--brass)}
+.card-list li.current{border-color:var(--olive);background:linear-gradient(90deg,transparent 0 22px,rgba(178,58,46,.55) 22px 23.5px,transparent 23.5px),#ecefc9}
+.card-list .dot{border-radius:2px;background:#c9b27c}
+.card-list .dot.known{background:var(--olive)}
+.card-list .dot.learning{background:var(--margin-red)}
+.card-list .q{font-family:var(--serif);color:var(--card-ink)}
+.card-list .a{color:#6b5a3d}
+.card-list .del{border-radius:2px;background:#f4dccf;color:#7c2418;font-family:var(--mono)}
+.empty{color:#7a6742;font-family:var(--mono);font-size:13px}
+
+/* How-it-works = divider cards in the drawer */
+.how-card{background:var(--cream);border:1.5px solid #cbb37e;border-top:10px solid var(--olive);
+  border-radius:10px 18px 3px 3px;color:var(--card-ink);box-shadow:0 18px 32px -16px rgba(0,0,0,.6)}
+.how-card:nth-child(2){border-top-color:var(--brass)}
+.how-card:nth-child(3){border-top-color:var(--margin-red)}
+.how-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.how-card h3{font-family:var(--serif)}
+.how-card p{color:#6b5a3d}
+.foot{color:#cbb37e;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+
+@media(max-width:720px){
+  .face{padding-left:48px}
+  .face.front,.face.back{background:
+    linear-gradient(90deg,transparent 0 30px,var(--margin-red) 30px 32px,transparent 32px),
+    linear-gradient(180deg,transparent 0 54px,var(--margin-red) 54px 56px,transparent 56px),
+    repeating-linear-gradient(180deg,transparent 0 33px,var(--rule-blue) 33px 34px),
+    var(--cream)}
+  .face.back{background:
+    linear-gradient(90deg,transparent 0 30px,var(--margin-red) 30px 32px,transparent 32px),
+    linear-gradient(180deg,transparent 0 54px,var(--margin-red) 54px 56px,transparent 56px),
+    repeating-linear-gradient(180deg,transparent 0 33px,var(--rule-blue) 33px 34px),
+    #f2e7c4}
+  .face-tag{left:40px}
+  .chip{padding:10px 13px 8px;font-size:13px}
+}
